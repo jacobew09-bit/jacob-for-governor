@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jacob Wilkinson for Governor | Alabama Boys State 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --crimson: #9B1C1C;
+      --crimson-deep: #6B0F0F;
+      --crimson-bright: #C0392B;
+      --white: #F5F0E8;
+      --cream: #EDE8DC;
+      --gold: #C9A84C;
+      --gold-light: #E8C96A;
+      --charcoal: #1A1A1A;
+      --gray: #4A4A4A;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--charcoal);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3rem;
+      background: rgba(26,26,26,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.8;
+      transition: opacity 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+    .nav-links a.fun { color: var(--gold-light); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding: 6rem 2rem 4rem;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(155,28,28,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.08) 0%, transparent 60%);
+    }
+
+    .hero-cross {
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background:
+        linear-gradient(to bottom right, transparent 48%, var(--crimson-bright) 48%, var(--crimson-bright) 52%, transparent 52%),
+        linear-gradient(to bottom left, transparent 48%, var(--crimson-bright) 48%, var(--crimson-bright) 52%, transparent 52%);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      position: relative;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-eyebrow::before, .hero-eyebrow::after { content: '✦'; margin: 0 0.8rem; opacity: 0.6; }
+
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 15vw, 13rem);
+      line-height: 0.88;
+      letter-spacing: 0.02em;
+      color: var(--white);
+      position: relative;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+
+    .hero-name span { color: var(--crimson-bright); display: block; }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.6rem);
+      color: var(--cream);
+      margin-top: 1.2rem;
+      opacity: 0.85;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .hero-divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 2rem auto;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .hero-tagline {
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      font-weight: 300;
+      max-width: 520px;
+      line-height: 1.7;
+      color: rgba(245,240,232,0.75);
+      animation: fadeUp 0.8s 0.35s ease both;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.8s 0.45s ease both;
+    }
+
+    .btn-primary {
+      padding: 0.85rem 2.2rem;
+      background: var(--crimson);
+      color: var(--white);
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { background: var(--crimson-bright); transform: translateY(-2px); }
+
+    .btn-secondary {
+      padding: 0.85rem 2.2rem;
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover { background: rgba(201,168,76,0.1); transform: translateY(-2px); }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      opacity: 0.4;
+      animation: fadeUp 1s 0.8s ease both;
+    }
+
+    .scroll-indicator span { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* SECTIONS */
+    section { padding: 6rem 2rem; }
+
+    .section-inner { max-width: 1000px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      letter-spacing: 0.03em;
+      line-height: 1;
+      color: var(--white);
+      margin-bottom: 2rem;
+    }
+
+    /* ABOUT */
+    #about {
+      background: #111;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-photo-placeholder {
+      aspect-ratio: 3/4;
+      background: linear-gradient(135deg, var(--crimson-deep), #2a0a0a);
+      border: 1px solid rgba(201,168,76,0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: rgba(245,240,232,0.3);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .photo-icon { font-size: 3rem; opacity: 0.3; }
+
+    .about-text p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: rgba(245,240,232,0.72);
+      margin-bottom: 1.4rem;
+      font-weight: 300;
+    }
+
+    /* PARTY */
+    #party {
+      background: var(--charcoal);
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .party-box {
+      border: 1px solid rgba(201,168,76,0.25);
+      padding: 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .party-box::before {
+      content: '⭐';
+      position: absolute;
+      font-size: 12rem;
+      opacity: 0.03;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .party-pending {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 6vw, 4rem);
+      letter-spacing: 0.1em;
+      color: rgba(245,240,232,0.15);
+      margin: 1rem 0;
+    }
+
+    .party-note {
+      font-size: 0.85rem;
+      color: rgba(245,240,232,0.45);
+      font-style: italic;
+      line-height: 1.7;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    /* PLATFORM */
+    #platform {
+      background: #0d0d0d;
+      border-top: 1px solid rgba(155,28,28,0.3);
+    }
+
+    .platform-pending {
+      border: 1px dashed rgba(201,168,76,0.2);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .platform-pending p {
+      font-size: 0.9rem;
+      color: rgba(245,240,232,0.4);
+      line-height: 1.7;
+      max-width: 500px;
+      margin: 0 auto;
+      font-style: italic;
+    }
+
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: rgba(201,168,76,0.12);
+    }
+
+    .platform-card {
+      background: #111;
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+      display: none;
+    }
+
+    .platform-card.visible { display: block; }
+    .platform-card:hover { background: #161616; }
+
+    .platform-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--crimson);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+
+    .platform-card:hover::before { transform: scaleX(1); }
+
+    .platform-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      color: rgba(155,28,28,0.2);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .platform-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+
+    .platform-body {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: rgba(245,240,232,0.6);
+      font-weight: 300;
+    }
+
+    /* CONTACT */
+    #contact {
+      background: #111;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-card {
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 2rem;
+    }
+
+    .contact-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      color: rgba(245,240,232,0.7);
+    }
+
+    .contact-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--crimson-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .business-card {
+      background: var(--crimson-deep);
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 2rem;
+      aspect-ratio: 1.75;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .business-card::before {
+      content: '';
+      position: absolute;
+      top: -30px; right: -30px;
+      width: 100px; height: 100px;
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 50%;
+    }
+
+    .business-card::after {
+      content: '';
+      position: absolute;
+      bottom: -50px; right: -50px;
+      width: 160px; height: 160px;
+      border: 1px solid rgba(201,168,76,0.1);
+      border-radius: 50%;
+    }
+
+    .bc-top { position: relative; z-index: 1; }
+
+    .bc-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.05em;
+      line-height: 1;
+    }
+
+    .bc-title {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-top: 0.3rem;
+    }
+
+    .bc-bottom {
+      font-size: 0.65rem;
+      color: rgba(245,240,232,0.55);
+      letter-spacing: 0.05em;
+      position: relative;
+      z-index: 1;
+      line-height: 1.8;
+    }
+
+    /* FUN DIVIDER */
+    .fun-divider {
+      padding: 3rem 2rem;
+      text-align: center;
+      background: var(--charcoal);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fun-divider-bg {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg, transparent, transparent 20px,
+        rgba(201,168,76,0.03) 20px, rgba(201,168,76,0.03) 21px
+      );
+    }
+
+    .fun-divider-inner { position: relative; }
+
+    .fun-divider h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      letter-spacing: 0.1em;
+      color: var(--gold);
+    }
+
+    .fun-divider p {
+      font-size: 0.85rem;
+      color: rgba(245,240,232,0.5);
+      margin-top: 0.5rem;
+      font-style: italic;
+    }
+
+    .fun-arrow {
+      font-size: 2rem;
+      margin-top: 1rem;
+      animation: bounce 1.5s ease-in-out infinite;
+      display: block;
+    }
+
+    /* HAIR */
+    #hair {
+      background: #0a0a0a;
+      border-top: 4px solid var(--gold);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hair::before {
+      content: '✂️';
+      position: absolute;
+      font-size: 20rem;
+      opacity: 0.03;
+      top: -3rem; right: -3rem;
+      transform: rotate(-20deg);
+      pointer-events: none;
+    }
+
+    .hair-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .hair-header .section-label { color: var(--gold-light); }
+
+    .hair-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 10vw, 7rem);
+      letter-spacing: 0.02em;
+      line-height: 0.9;
+      color: var(--white);
+    }
+
+    .hair-title .highlight {
+      color: var(--gold);
+      -webkit-text-stroke: 1px var(--gold);
+    }
+
+    .hair-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: rgba(245,240,232,0.6);
+      margin-top: 1rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+
+    .hair-phases {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .hair-phase {
+      border: 1px solid rgba(201,168,76,0.25);
+      padding: 2rem;
+    }
+
+    .phase-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--charcoal);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .phase-badge.phase2 { background: var(--crimson); color: var(--white); }
+
+    .hair-phase h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .hair-phase p {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: rgba(245,240,232,0.6);
+    }
+
+    .hair-cta-box {
+      text-align: center;
+      border: 1px dashed rgba(201,168,76,0.4);
+      padding: 3rem 2rem;
+      background: rgba(201,168,76,0.03);
+    }
+
+    .commitment-text {
+      margin-top: 2rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--gold-light);
+      text-align: center;
+      border-top: 1px solid rgba(201,168,76,0.15);
+      padding-top: 2rem;
+      line-height: 1.7;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #080808;
+      border-top: 1px solid rgba(201,168,76,0.15);
+      padding: 2.5rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    footer p {
+      font-size: 0.7rem;
+      color: rgba(245,240,232,0.25);
+      letter-spacing: 0.08em;
+    }
+
+    .al-banner {
+      background: var(--crimson-deep);
+      padding: 0.6rem 2rem;
+      text-align: center;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.3em;
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: 0.6rem; }
+      .about-grid, .contact-grid, .hair-phases { grid-template-columns: 1fr; gap: 2.5rem; }
+      .platform-grid { grid-template-columns: 1fr; }
+      section { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="al-banner">⭐ Alabama Boys State 2026 · Huntsville, Alabama ⭐</div>
+
+<nav>
+  <div class="nav-logo">Wilkinson · 2026</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#party">Party</a></li>
+    <li><a href="#platform">Platform</a></li>
+    <li><a href="#contact">Contact</a></li>
+    
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-cross"></div>
+  <p class="hero-eyebrow">Alabama Boys State 2026 · Governor</p>
+  <h1 class="hero-name">
+    Jacob
+    <span>Wilkinson</span>
+  </h1>
+  <p class="hero-title">Leadership That Unites.</p>
+  <div class="hero-divider"></div>
+  <p class="hero-tagline">
+    An Alabamian who genuinely loves this state and believes leadership works best when it brings people together. Come talk to me.
+  </p>
+  <div class="hero-cta">
+    <a href="#platform" class="btn-primary">The Platform</a>
+    <a href="#hair" class="btn-secondary">✂ The Hair Vote</a>
+  </div></section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-photo-placeholder" style="padding:0; overflow:hidden; background:none; border:1px solid rgba(201,168,76,0.2);">
+        <img src="campaign_photo.jpg" alt="Jacob Wilkinson Campaign Photo" style="width:100%; height:100%; object-fit:cover; display:block;">
+      </div>
+      <div class="about-text">
+        <p class="section-label">About</p>
+        <h2 class="section-title">Who I Am</h2>
+        <p>
+          I'm Jacob Wilkinson — born and raised in Huntsville, heading into my
+          senior year. I care about Alabama, I care about the people in this
+          room, and I think this week can actually mean something if we do it right.
+        </p>
+        <p>
+          I'm not here to give you a speech about leadership. I'd rather just
+          have a real conversation. Find me, introduce yourself, and let's talk
+          about what actually matters to you — that's the kind of governor I'd be.
+        </p>
+        <p>
+          I've been involved in a lot throughout high school, but the thing that
+          matters most to me right now is this: being someone the people of Alabama
+          can actually trust to show up.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTY -->
+<section id="party">
+  <div class="section-inner">
+    <p class="section-label">Affiliation</p>
+    <h2 class="section-title">My Party</h2>
+    <div class="party-box">
+      <p class="party-pending">— To Be Announced —</p>
+      <p class="party-note">
+        Party assignments happen at the start of Boys State. Check back here once
+        the week kicks off — I'll update this as soon as I find out which party
+        I'm representing. Either way, I'm running to win.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORM -->
+<section id="platform">
+  <div class="section-inner">
+    <p class="section-label">What I Stand For</p>
+    <h2 class="section-title">The Platform</h2>
+
+    <!-- PLATFORM PENDING STATE (shown before Boys State) -->
+    <div class="platform-pending" id="platformPending" style="display:none;">
+      <p>
+        Platform positions are coming. I'm waiting until I know what's actually
+        being debated at Boys State before I make promises — that's how real
+        policy should work. Check back once the week starts.
+      </p>
+    </div>
+
+    <!-- PLATFORM CARDS (hidden until you add content — see instructions below) -->
+    <div class="platform-grid" id="platformGrid">
+      <div class="platform-card visible" id="policy1">
+        <div class="platform-num">01</div>
+        <h3 class="platform-heading">Workforce & Economic Growth</h3>
+        <p class="platform-body">
+          Expanding career training, workforce development, and opportunities in
+          Alabama’s growing industries so young people can succeed right here at home.
+        </p>
+      </div>
+      <div class="platform-card visible" id="policy2">
+        <div class="platform-num">02</div>
+        <h3 class="platform-heading">Infrastructure & Modernization</h3>
+        <p class="platform-body">
+          Improving roads, broadband access, and the public systems communities rely
+          on every day to keep Alabama connected and moving forward.
+        </p>
+      </div>
+      <div class="platform-card visible" id="policy3">
+        <div class="platform-num">03</div>
+        <h3 class="platform-heading">Leadership That Unites</h3>
+        <p class="platform-body">
+          Encouraging respectful debate, reducing unnecessary division, and proving
+          people can disagree without tearing each other apart.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">Connect With Me</h2>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-card">
+          <h3>Connect</h3>
+          <div class="contact-item">
+            <div class="contact-icon"></div>
+            <span>Instagram: @jacob4governor</span>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"></div>
+            <span>Phone: 256-326-9669</span>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"></div>
+            <span>Email: jacobew09@gmail.com</span>
+          </div>        </div>
+        <p style="margin-top:1.2rem; font-size:0.8rem; color:rgba(245,240,232,0.3); font-style:italic;">
+          Seriously — come find me in person. That's better than any form.
+        </p>
+      </div>
+
+      <div>
+        <p class="section-label" style="margin-bottom:1rem;">Business Card</p>
+        <div class="business-card">
+          <div class="bc-top">
+            <div class="bc-name">Jacob<br>Wilkinson</div>
+            <div class="bc-title">Candidate for Governor · Alabama Boys State 2026</div>
+          </div>
+          <div class="bc-bottom">
+            <div>Instagram: @jacob4governor</div>
+            <div>Phone: 256-326-9669</div>
+            <div>Email: jacobew09@gmail.com</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUN DIVIDER -->
+<div class="fun-divider">
+  <div class="fun-divider-bg"></div>
+  <div class="fun-divider-inner">
+    <h2>Okay. The serious part's done.</h2>
+    <p>Scroll down. It gets a little weird.</p>
+    <span class="fun-arrow">👇</span>
+  </div>
+</div>
+
+<!-- HAIR -->
+<section id="hair">
+  <div class="section-inner">
+    <div class="hair-header">
+      <p class="section-label">⚠️ Official Campaign Promise ⚠️</p>
+      <h2 class="hair-title">The People's<br><span class="highlight">Haircut</span></h2>
+      <p class="hair-subtitle">
+        Democracy isn't just about who runs the state. Sometimes it's about
+        the really important decisions. Like what happens to my hair if I win.
+      </p>
+    </div>
+
+    <div class="hair-phases">
+      <div class="hair-phase">
+        <span class="phase-badge">Phase 1 · Right Now</span>
+        <h3>Submit Your Vision</h3>
+        <p>
+          Got a hairstyle in mind? Something bold? Something you genuinely
+          think I should walk into the general election with? Submit it.
+          All ideas considered. Some will be dismissed immediately but still
+          respected.
+        </p>
+        <br>
+        <a href="https://forms.gle/zF32UHr2bZTB82Nu7" class="btn-primary" target="_blank">
+          Submit a Hairstyle →
+        </a>
+      </div>
+
+      <div class="hair-phase">
+        <span class="phase-badge phase2">Phase 2 · Before the Vote</span>
+        <h3>The People Decide</h3>
+        <p>
+          From all the submissions I'll pick the most viable — and most
+          interesting — options. Then everyone votes. Whatever wins, I'm doing it.
+          No backing out. This is a binding campaign promise.*
+        </p>
+        <br>
+        <p style="font-size:0.72rem; color:rgba(245,240,232,0.25); font-style:italic;">* Not legally binding.</p>
+      </div>
+    </div>
+
+    <div class="hair-cta-box">
+      <p style="font-size:1.1rem; font-weight:500; color:var(--white); margin-bottom:0.5rem;">The deal is simple.</p>
+      <p style="font-size:0.95rem; color:rgba(245,240,232,0.55); font-style:normal;">
+        You vote for me for Governor. The people vote for the hair.<br>
+        Everyone wins.
+      </p>
+    </div>
+
+    <p class="commitment-text">
+      "I, Jacob Wilkinson, do solemnly swear that if elected Governor of Alabama Boys State,
+      I will cut my hair in whatever style the people of this great state deem worthy.
+      So help me Alabama."
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Jacob Wilkinson for Governor · Alabama Boys State 2026</div>
+  <p style="margin-top:0.5rem;">Huntsville, Alabama · Class of 2027</p>
+  <p style="margin-top:0.3rem; color:#E8C96A;">Leadership That Unites.</p>
+  <p style="margin-top:0.3rem;">Leadership That Unites. ⭐</p>
+</footer>
+
+</body>
+</html>
